@@ -42,48 +42,6 @@ If WebView2 Runtime is not already installed, the installer may need an internet
 5. Select **Open Participant Window** to open the participant display. If using a second monitor, move the window to that screen.
 6. Start the music, then select **Start Session** to begin the movement sequence. While the session is active, use the **− / +** controls below the grid to move the sequence one beat backward or forward. This adjusts the RGM sequence position only; it does not change the tempo or music playback position. **Stop Session** stops the sequence; **Stop** stops both the music and session.
 
-## Development and builds
-
-### Requirements
-
-- Node.js and npm
-- Rust toolchain
-- Visual Studio C++ Build Tools and Windows SDK for Windows builds
-- WebView2 Runtime to run the Tauri desktop application
-
-### Install dependencies and run in development mode
-
-From the project root:
-
-```powershell
-npm.cmd ci
-npm.cmd run tauri -- dev
-```
-
-### Build Windows installers
-
-Install the required Rust targets:
-
-```powershell
-rustup target add x86_64-pc-windows-msvc i686-pc-windows-msvc
-```
-
-Build the 64-bit and 32-bit packages separately:
-
-```powershell
-npm.cmd run tauri -- build --target x86_64-pc-windows-msvc
-npm.cmd run tauri -- build --target i686-pc-windows-msvc
-```
-
-Tauri creates MSI and NSIS packages in architecture-specific folders:
-
-```text
-src-tauri/target/x86_64-pc-windows-msvc/release/bundle/
-src-tauri/target/i686-pc-windows-msvc/release/bundle/
-```
-
-After rebuilding, copy the installers to `installers/` and rename them as needed for distribution. A Windows code-signing certificate has not been configured; unsigned installers may show a Windows security warning.
-
 ## Data and online services
 
 - Selected local audio files are opened and analyzed on the device.
