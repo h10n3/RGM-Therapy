@@ -26,8 +26,8 @@ RGM Therapy is a prototype designed to help therapists visually present rhythm a
 
 Windows installers are in the `installers/` folder:
 
-- [64-bit Windows installer](./installers/RGM_Mesudi_x64_setup.exe)
-- [32-bit Windows installer](./installers/RGM_Mesudi_x86_setup.exe)
+- [64-bit Windows installer](./installers/RGM_h10n3_x64_setup.exe)
+- [32-bit Windows installer](./installers/RGM_h10n3_x86_setup.exe)
 
 Use the x64 installer for 64-bit Windows and the x86 installer for 32-bit Windows. The x86 build may also run on 64-bit Windows; the x64 build cannot run on 32-bit Windows.
 
@@ -35,12 +35,13 @@ If WebView2 Runtime is not already installed, the installer may need an internet
 
 ## Using the application
 
-1. In the therapist control panel, select a local audio file or load a supported online music link.
-2. Check the detected BPM for a local file; enter the BPM manually for an online track.
-3. Choose a predefined session level, or select **Custom** and drag movements into the 4x4 grid to create a sequence.
-4. Save the custom sequence if needed.
-5. Select **Open Participant Window** to open the participant display. If using a second monitor, move the window to that screen.
-6. Start the music, then select **Start Session** to begin the movement sequence. While the session is active, use the **− / +** controls below the grid to move the sequence one beat backward or forward. This adjusts the RGM sequence position only; it does not change the tempo or music playback position. **Stop Session** stops the sequence; **Stop** stops both the music and session.
+1. **Choose a music source, or work offline.** Select **Choose Audio File** for a local track. To browse a folder, select **Choose Folder**, then choose a track from the dropdown; only the selected track is loaded. For online music, paste a supported YouTube, SoundCloud, Mixcloud, Vimeo, or direct audio link and select **Load Link**. To run without music, leave the audio source empty.
+2. **Set the tempo.** Local audio BPM is analyzed automatically, but treat the result as an estimate and adjust it if needed. Enter a whole-number BPM from 30 to 350 and select **Set Tempo** to apply it. The 1/2x, 1x, and 2x presets apply a tempo multiplier. Online tracks require a manually selected tempo. Offline sessions also require an applied tempo.
+3. **Choose a session level.** Select one of the predefined levels or choose **Custom**. In Custom, drag movements into the 4x4 grid; empty cells are rests. To run offline, select Custom, apply a tempo, and add at least one movement.
+4. **Save or reuse a custom session.** Select **Save Level** and enter a level name and music title. The saved session includes its grid and BPM; selecting it later restores those settings. Its music title is also shown in the participant display.
+5. **Open the participant display.** Select **Open Participant Window**. Move the window to a second monitor if desired.
+6. **Start playback and the session.** For local audio, **Start Session** starts the track if it is not already playing; when the track has leading silence, the movement sequence waits for the first audible sound. For online music, **Start Session** starts playback and begins the sequence when the player starts. You can also start music separately with **Play**.
+7. **Control or stop the session.** While the session is active, **− / +** moves the movement sequence one beat backward or forward without seeking the music or changing the tempo. This adjustment is retained when stopping and restarting the session; loading a different local audio file resets it. **Stop Session** stops the movement sequence but leaves music playing; **Stop** stops both.
 
 ## Data and online services
 
